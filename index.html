@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luz en la Oscuridad — Centro Cristiano de Rehabilitación</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Outfit:wght@200;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:      #060408;
+  --dark:       #0e0810;
+  --deep:       #160d1e;
+  --purple:     #2a1040;
+  --amber:      #F5A623;
+  --amber-pale: #FDD87A;
+  --amber-dim:  #8B6010;
+  --white:      #FFF9EE;
+  --muted:      #C4B99A;
+  --faint:      rgba(245,166,35,0.08);
+  --glow:       rgba(245,166,35,0.35);
+  --red-live:   #E03030;
+  --font-head:  'Cormorant Garamond', Georgia, serif;
+  --font-body:  'Outfit', sans-serif;
+  --font-script:'Sacramento', cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{position:fixed;pointer-events:none;z-index:9999;transition:transform .15s ease;}
+.cursor-outer{width:32px;height:32px;border:1px solid rgba(245,166,35,.5);border-radius:50%;transform:translate(-50%,-50%);}
+.cursor-inner{width:6px;height:6px;background:var(--amber);border-radius:50%;transform:translate(-50%,-50%);transition:transform .05s;}
+body:hover .cursor-inner{transform:translate(-50%,-50%) scale(1);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--amber-dim);border-radius:2px;}
+
+/* ── PARTICLES CANVAS ── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:linear-gradient(180deg,rgba(6,4,8,.95) 0%,transparent 100%);
+  transition:background .4s;
+}
+nav.scrolled{background:rgba(6,4,8,.97);border-bottom:1px solid rgba(245,166,35,.15);}
+.logo{display:flex;align-items:center;gap:.9rem;text-decoration:none;}
+.logo-glow{
+  width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle,var(--amber) 0%,var(--amber-dim) 60%,transparent 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;box-shadow:0 0 20px var(--glow);
+  animation:pulse-logo 3s ease-in-out infinite;
+}
+@keyframes pulse-logo{0%,100%{box-shadow:0 0 20px var(--glow);}50%{box-shadow:0 0 40px var(--glow),0 0 60px rgba(245,166,35,.15);}}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.logo-text span:first-child{font-flex:var(--font-script);font-size:1.5rem;color:var(--amber);}
+.logo-text span:last-child{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--amber);transition:width .3s;}
+.nav-links a:hover{color:var(--amber);}
+.nav-links a:hover::after{width:100%;}
+.live-pill{
+  display:flex;align-items:center;gap:.6rem;
+  background:var(--red-live);color:white;border:none;
+  padding:.5rem 1.4rem;border-radius:100px;cursor:pointer;
+  font-family:var(--font-body);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  box-shadow:0 0 20px rgba(224,48,48,.5);
+  animation:live-pulse 2s infinite;transition:transform .2s;
+}
+.live-pill:hover{transform:scale(1.05);}
+@keyframes live-pulse{0%,100%{box-shadow:0 0 20px rgba(224,48,48,.5);}50%{box-shadow:0 0 35px rgba(224,48,48,.8);}}
+.live-dot{width:7px;height:7px;background:#fff;border-radius:50%;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* ── HERO ── */
+#inicio{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;padding:8rem 2rem 6rem;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 60%, rgba(245,166,35,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 50% at 50% 80%, rgba(245,166,35,.06) 0%,transparent 60%),
+    linear-gradient(180deg,var(--black) 0%,var(--deep) 50%,var(--black) 100%);
+}
+.hero-rays{
+  position:absolute;inset:0;z-index:1;
+  background:conic-gradient(from 180deg at 50% 80%,
+    transparent 0deg, rgba(245,166,35,.04) 10deg, transparent 20deg,
+    transparent 40deg, rgba(245,166,35,.03) 50deg, transparent 60deg,
+    transparent 100deg,rgba(245,166,35,.05) 110deg,transparent 120deg,
+    transparent 160deg,rgba(245,166,35,.03) 170deg,transparent 180deg,
+    transparent 200deg,rgba(245,166,35,.04) 210deg,transparent 220deg,
+    transparent 260deg,rgba(245,166,35,.03) 270deg,transparent 280deg,
+    transparent 320deg,rgba(245,166,35,.05) 330deg,transparent 340deg,
+    transparent 360deg);
+  animation:rays-rotate 60s linear infinite;
+}
+@keyframes rays-rotate{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.hero-content{position:relative;z-index:3;max-width:800px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.8rem;
+  border:1px solid rgba(245,166,35,.3);
+  padding:.4rem 1.5rem;border-radius:100px;
+  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);
+  margin-bottom:2rem;
+  animation:fadeUp .8s ease both;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after{content:'✦';font-size:.5rem;opacity:.7;}
+.hero-title{
+  font-family:var(--font-head);
+  font-size:clamp(3rem,9vw,7rem);
+  font-weight:700;line-height:1;
+  color:var(--white);
+  text-shadow:0 0 80px rgba(245,166,35,.2);
+  margin-bottom:1rem;
+  animation:fadeUp .8s ease .15s both;
+}
+.hero-title .highlight{
+  color:var(--amber);
+  text-shadow:0 0 40px var(--glow),0 0 80px rgba(245,166,35,.3);
+  display:block;font-style:italic;font-size:1.2em;
+}
+.hero-subtitle{
+  font-family:var(--font-script);font-size:2rem;
+  color:var(--amber-pale);opacity:.8;margin-bottom:1.5rem;
+  animation:fadeUp .8s ease .25s both;
+}
+.hero-verse{
+  font-family:var(--font-head);font-style:italic;
+  font-size:1.05rem;color:var(--muted);line-height:1.8;
+  max-width:520px;margin:0 auto 2.5rem;
+  animation:fadeUp .8s ease .35s both;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s ease .45s both;}
+
+/* ── BUTTONS ── */
+.btn-light{
+  background:linear-gradient(135deg,var(--amber),#d4901a);
+  color:var(--black);border:none;
+  padding:.85rem 2.5rem;border-radius:3px;
+  font-family:var(--font-body);font-size:.85rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .3s;box-shadow:0 8px 30px rgba(245,166,35,.3);
+}
+.btn-light:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(245,166,35,.5);}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,.2);
+  padding:.85rem 2.5rem;border-radius:3px;
+  font-family:var(--font-body);font-size:.85rem;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;
+}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-3px);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:1.5rem;max-width:300px;margin:0 auto;}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);}
+.divider-icon{color:var(--amber);font-size:.8rem;}
+
+/* ── SECTION BASE ── */
+section{padding:6rem 2rem;position:relative;}
+.inner{max-width:1100px;margin:0 auto;}
+.sec-head{text-align:center;margin-bottom:4rem;}
+.sec-label{display:block;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:.8rem;}
+.sec-title{font-family:var(--font-head);font-size:clamp(2rem,4vw,3.2rem);color:var(--white);line-height:1.2;}
+.sec-title em{color:var(--amber);font-style:italic;}
+.sec-bar{width:50px;height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:1.2rem auto 0;}
+
+/* ── STATS MARQUEE ── */
+.stats-band{
+  padding:2.5rem 0;overflow:hidden;
+  border-top:1px solid rgba(245,166,35,.1);
+  border-bottom:1px solid rgba(245,166,35,.1);
+  background:linear-gradient(135deg,rgba(245,166,35,.05),transparent);
+}
+.marquee-track{display:flex;gap:4rem;animation:marquee 25s linear infinite;width:max-content;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}
+}
+.stat-chip{display:flex;align-items:center;gap:1.2rem;white-space:nowrap;padding:0 2rem;}
+.stat-num{font-family:var(--font-head);font-size:2.2rem;color:var(--amber);font-weight:700;}
+.stat-txt{font-size:.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.stat-sep{color:rgba(245,166,35,.3);font-size:1.5rem;}
+
+/* ── ABOUT ── */
+#nosotros{background:radial-gradient(ellipse at 80% 50%,rgba(245,166,35,.04) 0%,transparent 60%),var(--dark);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-visual{
+  position:relative;border-radius:4px;overflow:hidden;
+  border:1px solid rgba(245,166,35,.2);
+  background:linear-gradient(135deg,var(--deep),var(--purple));
+  min-height:480px;display:flex;align-items:center;justify-content:center;
+}
+.about-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 80%,rgba(245,166,35,.15) 0%,transparent 60%);
+}
+.about-cross{font-size:10rem;color:rgba(245,166,35,.15);position:relative;z-index:1;}
+.about-badge{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  background:rgba(6,4,8,.8);border:1px solid rgba(245,166,35,.3);
+  backdrop-filter:blur(12px);
+  padding:.6rem 1.5rem;border-radius:100px;
+  font-size:.75rem;color:var(--amber);letter-spacing:2px;white-space:nowrap;
+}
+.about-text .eyebrow{font-size:.7rem;letter-spacing:3px;color:var(--amber);text-transform:uppercase;margin-bottom:1rem;display:block;}
+.about-text h2{font-family:var(--font-head);font-size:2.5rem;color:var(--white);line-height:1.2;margin-bottom:1.5rem;}
+.about-text p{color:var(--muted);line-height:1.9;font-size:.95rem;margin-bottom:1rem;font-weight:300;}
+.verse-pull{
+  border-left:2px solid var(--amber);padding:1rem 1.5rem;
+  background:rgba(245,166,35,.04);margin:2rem 0;
+  font-family:var(--font-head);font-style:italic;font-size:1.1rem;
+  color:var(--amber-pale);line-height:1.6;
+}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.5rem;}
+.pillar{
+  display:flex;align-items:flex-start;gap:.8rem;
+  padding:.9rem;background:rgba(245,166,35,.04);
+  border:1px solid rgba(245,166,35,.1);border-radius:4px;
+  transition:all .3s;
+}
+.pillar:hover{background:rgba(245,166,35,.08);border-color:rgba(245,166,35,.3);transform:translateY(-2px);}
+.pillar-icon{font-size:1.2rem;flex-shrink:0;}
+.pillar-text{font-size:.82rem;color:var(--muted);line-height:1.5;}
+.pillar-text strong{color:var(--white);display:block;margin-bottom:.2rem;font-size:.85rem;}
+
+/* ── LIVE ── */
+#transmision{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(224,48,48,.06) 0%,transparent 60%),
+    var(--black);
+}
+.stream-frame{
+  max-width:860px;margin:0 auto;
+  border-radius:8px;overflow:hidden;
+  border:2px solid rgba(224,48,48,.4);
+  box-shadow:0 0 60px rgba(224,48,48,.15),0 0 120px rgba(224,48,48,.05);
+  position:relative;aspect-ratio:16/9;background:#000;
+}
+.stream-placeholder{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#0a0010,#1a0820);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+}
+.stream-icon{font-size:3.5rem;margin-bottom:1.5rem;animation:glow-icon 2s ease-in-out infinite;}
+@keyframes glow-icon{0%,100%{text-shadow:0 0 20px var(--glow);}50%{text-shadow:0 0 50px var(--glow),0 0 80px rgba(245,166,35,.3);}}
+.stream-placeholder h3{font-family:var(--font-head);font-size:1.8rem;color:var(--white);margin-bottom:.5rem;}
+.stream-placeholder p{color:var(--muted);font-size:.9rem;margin-bottom:2rem;}
+.live-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:var(--red-live);color:white;
+  padding:.5rem 1.5rem;border-radius:100px;
+  font-size:.8rem;font-weight:700;letter-spacing:2px;
+  animation:live-pulse 2s infinite;
+}
+.stream-meta{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  max-width:860px;margin:1.5rem auto 0;
+}
+.meta-box{
+  flex:1;min-width:150px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(245,166,35,.15);
+  border-radius:6px;padding:1rem 1.5rem;text-align:center;
+  transition:all .3s;
+}
+.meta-box:hover{border-color:rgba(245,166,35,.4);background:var(--faint);}
+.meta-label{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.meta-value{font-family:var(--font-head);font-size:1.2rem;color:var(--amber);margin-top:.3rem;}
+.platform-row{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;}
+.btn-yt{background:#CC0000;color:#fff;border:none;padding:.7rem 1.8rem;border-radius:4px;cursor:pointer;font-family:var(--font-body);font-size:.85rem;font-weight:700;letter-spacing:1px;transition:all .3s;display:flex;align-items:center;gap:.6rem;}
+.btn-yt:hover{background:#aa0000;transform:translateY(-2px);box-shadow:0 8px 25px rgba(204,0,0,.4);}
+.btn-fb{background:#1877F2;color:#fff;border:none;padding:.7rem 1.8rem;border-radius:4px;cursor:pointer;font-family:var(--font-body);font-size:.85rem;font-weight:700;letter-spacing:1px;transition:all .3s;display:flex;align-items:center;gap:.6rem;}
+.btn-fb:hover{background:#1057c5;transform:translateY(-2px);box-shadow:0 8px 25px rgba(24,119,242,.4);}
+
+/* ── CALENDAR ── */
+#calendario{background:radial-gradient(ellipse at 20% 80%,rgba(245,166,35,.04) 0%,transparent 50%),var(--dark);}
+.cal-card{
+  max-width:920px;margin:0 auto;
+  border:1px solid rgba(245,166,35,.18);border-radius:10px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.5);
+}
+.cal-top{
+  background:linear-gradient(135deg,var(--deep),var(--purple));
+  padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(245,166,35,.2);
+}
+.cal-nav{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);color:var(--amber);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.cal-nav:hover{background:rgba(245,166,35,.25);}
+.cal-month{font-family:var(--font-head);font-size:1.5rem;color:var(--amber);font-weight:600;}
+.cal-body{padding:1.5rem;background:rgba(0,0,0,.3);}
+.cal-wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:.4rem;}
+.cal-wd{text-align:center;font-size:.7rem;font-weight:700;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;padding:.5rem;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cd{min-height:68px;padding:.5rem;border-radius:6px;cursor:pointer;transition:all .2s;border:1px solid transparent;position:relative;}
+.cd:hover{background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.2);}
+.cd.other{opacity:.25;}
+.cd.today{border-color:var(--amber);background:rgba(245,166,35,.1);}
+.cd.today .cdn{color:var(--amber);font-weight:700;}
+.cd.sel{background:rgba(245,166,35,.18);border-color:var(--amber);}
+.cd.has-ev::after{content:'';width:5px;height:5px;background:var(--amber);border-radius:50%;position:absolute;bottom:5px;left:50%;transform:translateX(-50%);}
+.cdn{font-size:.82rem;color:var(--white);font-weight:300;}
+.cev{font-size:.62rem;color:var(--amber-pale);background:rgba(245,166,35,.12);padding:1px 4px;border-radius:3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+.ev-panel{border-top:1px solid rgba(245,166,35,.15);padding:1.5rem 2rem;background:rgba(0,0,0,.4);}
+.ev-panel h4{font-family:var(--font-head);color:var(--amber);font-size:1.1rem;margin-bottom:1.2rem;}
+.ev-list{display:flex;flex-direction:column;gap:.7rem;}
+.ev-item{display:flex;gap:1rem;align-items:flex-start;padding:.8rem;background:rgba(245,166,35,.04);border:1px solid rgba(245,166,35,.1);border-radius:6px;transition:all .2s;}
+.ev-item:hover{border-color:rgba(245,166,35,.3);background:rgba(245,166,35,.08);}
+.ev-time{background:var(--amber);color:var(--black);padding:.25rem .7rem;border-radius:4px;font-size:.72rem;font-weight:700;white-space:nowrap;flex-shrink:0;margin-top:.1rem;}
+.ev-info h5{color:var(--white);font-size:.88rem;margin-bottom:.2rem;}
+.ev-info p{color:var(--muted);font-size:.78rem;}
+.add-ev-btn{width:100%;margin-top:1rem;background:transparent;border:1px dashed rgba(245,166,35,.3);color:var(--amber);padding:.8rem;cursor:pointer;border-radius:6px;font-size:.82rem;letter-spacing:1px;transition:all .2s;font-family:var(--font-body);}
+.add-ev-btn:hover{background:rgba(245,166,35,.08);border-style:solid;}
+
+/* ── DAILY SCHEDULE ── */
+#actividades{
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(245,166,35,.05) 0%,transparent 50%),
+    var(--black);
+}
+.timeline{max-width:800px;margin:0 auto;position:relative;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--amber-dim),transparent);transform:translateX(-50%);}
+.tl-item{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;margin-bottom:2rem;}
+.tl-item:nth-child(odd) .tl-card{grid-column:1;text-align:right;}
+.tl-item:nth-child(odd) .tl-dot{grid-column:2;}
+.tl-item:nth-child(odd) .tl-spacer{grid-column:3;}
+.tl-item:nth-child(even) .tl-spacer{grid-column:1;}
+.tl-item:nth-child(even) .tl-dot{grid-column:2;}
+.tl-item:nth-child(even) .tl-card{grid-column:3;}
+.tl-dot{
+  width:42px;height:42px;border-radius:50%;
+  background:radial-gradient(circle,var(--amber),var(--amber-dim));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;box-shadow:0 0 15px var(--glow);flex-shrink:0;
+  z-index:2;
+}
+.tl-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(245,166,35,.12);
+  border-radius:8px;padding:1.2rem;transition:all .3s;
+}
+.tl-card:hover{background:rgba(245,166,35,.06);border-color:rgba(245,166,35,.3);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.3);}
+.tl-time{font-size:.7rem;letter-spacing:2px;color:var(--amber);text-transform:uppercase;margin-bottom:.4rem;}
+.tl-name{font-family:var(--font-head);font-size:1.1rem;color:var(--white);margin-bottom:.4rem;}
+.tl-desc{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.tl-spacer{} /* placeholder */
+
+/* ── TESTIMONIOS ── */
+#testimonios{
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(245,166,35,.07) 0%,transparent 60%),
+    var(--deep);
+  position:relative;overflow:hidden;
+}
+#testimonios::before{
+  content:'✝';position:absolute;font-size:30rem;
+  color:rgba(245,166,35,.02);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;font-family:serif;
+}
+.test-intro{text-align:center;max-width:600px;margin:0 auto 3.5rem;color:var(--muted);font-size:.95rem;line-height:1.8;font-weight:300;}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.test-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(245,166,35,.12);
+  border-radius:10px;padding:2rem;position:relative;
+  transition:all .4s;overflow:hidden;
+}
+.test-card::before{
+  content:'❝';position:absolute;top:-1rem;left:1rem;
+  font-size:6rem;color:rgba(245,166,35,.06);font-family:Georgia,serif;
+  line-height:1;pointer-events:none;
+}
+.test-card:hover{
+  border-color:rgba(245,166,35,.35);
+  background:rgba(245,166,35,.05);
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(245,166,35,.07);
+}
+.test-stars{color:var(--amber);font-size:.85rem;margin-bottom:1rem;letter-spacing:2px;}
+.test-body{
+  font-family:var(--font-head);font-style:italic;
+  font-size:1.05rem;color:var(--white);line-height:1.7;
+  margin-bottom:1.5rem;position:relative;z-index:1;
+}
+.test-footer{display:flex;align-items:center;gap:1rem;}
+.test-avatar{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--amber),var(--amber-dim));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--black);font-weight:700;
+  box-shadow:0 0 15px var(--glow);
+}
+.test-name{font-size:.9rem;color:var(--white);font-weight:600;}
+.test-meta{font-size:.75rem;color:var(--muted);margin-top:.15rem;}
+.test-tag{
+  margin-left:auto;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--amber);background:rgba(245,166,35,.1);
+  padding:.2rem .7rem;border-radius:100px;white-space:nowrap;
+}
+/* submit testimony */
+.test-cta{
+  max-width:650px;margin:0 auto;
+  border:1px solid rgba(245,166,35,.2);border-radius:10px;
+  padding:2.5rem;background:rgba(245,166,35,.04);text-align:center;
+}
+.test-cta h3{font-family:var(--font-head);font-size:1.8rem;color:var(--white);margin-bottom:.8rem;}
+.test-cta p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+.test-form{display:flex;flex-direction:column;gap:1rem;text-align:left;margin-top:1.5rem;}
+.tf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.tf input,.tf textarea,.tf select{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);border-radius:6px;
+  padding:.75rem 1rem;color:var(--white);
+  font-family:var(--font-body);font-size:.88rem;outline:none;
+  transition:border-color .2s;
+}
+.tf input:focus,.tf textarea:focus,.tf select:focus{border-color:rgba(245,166,35,.5);}
+.tf input::placeholder,.tf textarea::placeholder{color:rgba(196,185,154,.3);}
+.tf label{display:block;font-size:.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.4rem;}
+.tf textarea{height:100px;resize:vertical;}
+.tf select option{background:var(--deep);}
+
+/* ── CHAT ── */
+#chat{
+  background:radial-gradient(ellipse at 30% 50%,rgba(245,166,35,.04) 0%,transparent 50%),var(--black);
+}
+.chat-wrap{
+  max-width:680px;margin:0 auto;
+  border:1px solid rgba(245,166,35,.25);border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.chat-head{
+  background:linear-gradient(135deg,var(--deep),var(--purple));
+  padding:1.2rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(245,166,35,.2);
+}
+.chat-agent{display:flex;align-items:center;gap:1rem;}
+.agent-av{
+  width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle,var(--amber),var(--amber-dim));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;box-shadow:0 0 15px var(--glow);
+}
+.agent-name{font-size:.95rem;font-weight:600;color:var(--white);}
+.agent-status{font-size:.72rem;color:#4CAF50;display:flex;align-items:center;gap:.4rem;margin-top:.15rem;}
+.dot-on{width:6px;height:6px;background:#4CAF50;border-radius:50%;animation:blink 1.5s infinite;}
+.chat-msgs{
+  height:360px;overflow-y:auto;padding:1.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+  background:rgba(0,0,0,.4);
+}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(245,166,35,.3);}
+.chat-welcome-box{text-align:center;padding:1rem;color:var(--muted);font-size:.85rem;}
+.chat-welcome-box .wc-cross{font-size:2rem;color:var(--amber);display:block;margin-bottom:.5rem;animation:glow-icon 2s ease-in-out infinite;}
+.msg{display:flex;gap:.8rem;max-width:82%;}
+.msg.me{align-self:flex-end;flex-direction:row-reverse;}
+.msg-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;}
+.msg:not(.me) .msg-av{background:linear-gradient(135deg,var(--amber),var(--amber-dim));color:var(--black);}
+.msg.me .msg-av{background:rgba(245,166,35,.2);color:var(--amber);border:1px solid rgba(245,166,35,.3);}
+.bubble{padding:.7rem 1rem;border-radius:12px;font-size:.86rem;line-height:1.6;}
+.msg:not(.me) .bubble{background:rgba(255,255,255,.06);color:var(--white);border-bottom-left-radius:4px;border:1px solid rgba(255,255,255,.06);}
+.msg.me .bubble{background:rgba(245,166,35,.18);color:var(--white);border-bottom-right-radius:4px;border:1px solid rgba(245,166,35,.25);}
+.msg-time{font-size:.68rem;color:var(--muted);margin-top:.25rem;opacity:.6;}
+.typing{display:flex;gap:4px;padding:.7rem 1rem;background:rgba(255,255,255,.06);border-radius:12px;border-bottom-left-radius:4px;border:1px solid rgba(255,255,255,.06);width:fit-content;}
+.td{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:tdot 1.4s infinite;}
+.td:nth-child(2){animation-delay:.2s;}
+.td:nth-child(3){animation-delay:.4s;}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.3;}30%{transform:translateY(-5px);opacity:1;}}
+.chat-in{
+  padding:1rem 1.2rem;background:rgba(22,13,30,.9);
+  border-top:1px solid rgba(245,166,35,.15);
+  display:flex;gap:.8rem;align-items:center;
+}
+.ci{
+  flex:1;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);border-radius:100px;
+  padding:.65rem 1.2rem;color:var(--white);
+  font-family:var(--font-body);font-size:.88rem;outline:none;transition:border-color .2s;
+}
+.ci::placeholder{color:rgba(196,185,154,.3);}
+.ci:focus{border-color:rgba(245,166,35,.4);}
+.send-btn{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--amber),#c48910);
+  border:none;cursor:pointer;color:var(--black);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.send-btn:hover{transform:scale(1.1);box-shadow:0 4px 20px var(--glow);}
+
+/* ── CONTACT ── */
+#contacto{background:radial-gradient(ellipse at 70% 30%,rgba(245,166,35,.05) 0%,transparent 50%),var(--dark);}
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.cont-info h3{font-family:var(--font-head);font-size:2rem;color:var(--white);margin-bottom:2rem;line-height:1.2;}
+.ci-item{display:flex;gap:1rem;margin-bottom:1.5rem;}
+.ci-icon{font-size:1.3rem;margin-top:.1rem;flex-shrink:0;}
+.ci-d h5{color:var(--white);font-size:.88rem;margin-bottom:.2rem;}
+.ci-d p{color:var(--muted);font-size:.83rem;line-height:1.6;}
+.cont-form{background:rgba(255,255,255,.03);border:1px solid rgba(245,166,35,.15);border-radius:10px;padding:2.5rem;}
+.cf-group{margin-bottom:1.2rem;}
+.cf-group label{display:block;font-size:.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.4rem;}
+.cf-group input,.cf-group textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:.8rem 1rem;color:var(--white);font-family:var(--font-body);font-size:.88rem;outline:none;transition:border-color .2s;}
+.cf-group input:focus,.cf-group textarea:focus{border-color:rgba(245,166,35,.5);}
+.cf-group input::placeholder,.cf-group textarea::placeholder{color:rgba(196,185,154,.3);}
+.cf-group textarea{height:110px;resize:vertical;}
+
+/* ── FOOTER ── */
+footer{background:#03020a;border-top:1px solid rgba(245,166,35,.1);padding:4rem 2rem 2rem;}
+.foot-inner{max-width:1100px;margin:0 auto;}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:3rem;}
+.foot-brand .logo{margin-bottom:1rem;}
+.foot-brand p{color:var(--muted);font-size:.85rem;line-height:1.8;max-width:300px;}
+.foot-col h4{font-family:var(--font-head);font-size:1.1rem;color:var(--amber);margin-bottom:1.2rem;}
+.foot-col ul{list-style:none;}
+.foot-col ul li{margin-bottom:.6rem;}
+.foot-col ul a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s;}
+.foot-col ul a:hover{color:var(--amber);}
+.foot-bottom{border-top:1px solid rgba(245,166,35,.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.foot-verse{font-family:var(--font-head);font-style:italic;color:var(--amber-pale);font-size:.9rem;opacity:.7;}
+.foot-copy{color:rgba(196,185,154,.3);font-size:.78rem;}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(6px);}
+.overlay.on{opacity:1;pointer-events:all;}
+.modal{background:linear-gradient(135deg,var(--deep),var(--purple));border:1px solid rgba(245,166,35,.3);border-radius:12px;padding:2.5rem;width:90%;max-width:500px;transform:scale(.92);transition:transform .3s;}
+.overlay.on .modal{transform:scale(1);}
+.modal h3{font-family:var(--font-head);color:var(--amber);font-size:1.5rem;margin-bottom:1.5rem;}
+.mfg{margin-bottom:1.1rem;}
+.mfg label{display:block;font-size:.7rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.4rem;}
+.mfg input,.mfg textarea,.mfg select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:.7rem 1rem;color:var(--white);font-family:var(--font-body);font-size:.88rem;outline:none;transition:border-color .2s;}
+.mfg input:focus,.mfg textarea:focus,.mfg select:focus{border-color:rgba(245,166,35,.5);}
+.mfg textarea{height:80px;resize:vertical;}
+.mfg select option{background:var(--deep);}
+.modal-btns{display:flex;gap:1rem;justify-content:flex-end;margin-top:1.5rem;}
+.mbtn-cancel{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--muted);padding:.65rem 1.5rem;border-radius:6px;cursor:pointer;font-family:var(--font-body);transition:all .2s;}
+.mbtn-cancel:hover{border-color:rgba(255,255,255,.4);}
+.mbtn-save{background:linear-gradient(135deg,var(--amber),#c48910);border:none;color:var(--black);padding:.65rem 1.5rem;border-radius:6px;cursor:pointer;font-family:var(--font-body);font-weight:700;transition:all .2s;}
+.mbtn-save:hover{opacity:.9;transform:translateY(-1px);}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .about-grid,.cont-grid,.foot-top{grid-template-columns:1fr;}
+  .timeline::before{left:20px;}
+  .tl-item{grid-template-columns:20px auto 1fr;gap:1rem;}
+  .tl-item:nth-child(odd) .tl-card,.tl-item:nth-child(even) .tl-card{grid-column:3;text-align:left;}
+  .tl-item:nth-child(odd) .tl-spacer,.tl-item:nth-child(even) .tl-spacer{display:none;}
+  .tl-item:nth-child(odd) .tl-dot,.tl-item:nth-child(even) .tl-dot{grid-column:2;}
+  .tf-row{grid-template-columns:1fr;}
+  .pillars{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<audio controls>
+  <source src="Vuelvo.mp3" type="audio/mpeg">
+  Tu navegador no soporta el elemento de audio.
+</audio>
+<!-- CURSORS -->
+<div class="cursor cursor-outer" id="co"></div>
+<div class="cursor cursor-inner" id="ci2"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#inicio" class="logo">
+    <div class="logo-glow">✦</div>
+    <div class="logo-text">
+      <span>Luz en la Oscuridad</span>
+      <span>Centro Cristiano de Rehabilitación</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#transmision">En Vivo</a></li>
+    <li><a href="#calendario">Agenda</a></li>
+    <li><a href="#actividades">Actividades</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#chat">Chat</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="live-pill" onclick="jump('transmision')">
+    <span class="live-dot"></span> EN VIVO
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Centro Cristiano de Rehabilitación</div>
+    <h1 class="hero-title">
+      Luz en la<br>
+      <span class="highlight">Oscuridad</span>
+    </h1>
+    <p class="hero-">Restaurando vidas, encendiendo esperanza</p>
+    <p class="hero-verse">"Yo soy la luz del mundo; el que me sigue, no andará en tinieblas,<br>sino que tendrá la luz de la vida." — Juan 8:12</p>
+    <div class="hero-btns">
+      <a href="#nosotros" class="btn-light">Conoce el Centro</a>
+      <a href="#contacto" class="btn-ghost">Pedir Ayuda</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS MARQUEE ══ -->
+<div class="stats-band">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ══ NOSOTROS ══ -->
+<section id="nosotros">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Quiénes Somos</span>
+      <h2 class="sec-title">Un Refugio de <em>Luz</em> y Esperanza</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-cross">✝</div>
+        <div class="about-badge">📷 Tu foto aquí</div>
+      </div>
+      <div class="about-text reveal" style="transition-delay:.2s">
+        <span class="eyebrow">Nuestra Misión</span>
+        <h2>Donde la oscuridad cede<br>ante la Luz de Cristo</h2>
+        <p>El Centro Cristiano Luz en la Oscuridad nació del corazón de Dios para recibir a personas atrapadas en las tinieblas de la adicción, ofreciéndoles la única luz verdadera: Jesucristo.</p>
+        <div class="verse-pull">
+          "Él sana a los quebrantados de corazón, y venda sus heridas." — Salmo 147:3
+        </div>
+        <p>Combinamos consejería bíblica, apoyo grupal, formación espiritual y herramientas prácticas para que cada persona encuentre su camino hacia una vida libre y plena.</p>
+        <div class="pillars">
+          <div class="pillar"><span class="pillar-icon">🙏</span><div class="pillar-text"><strong>Fundamento Espiritual</strong>La fe como base de toda restauración</div></div>
+          <div class="pillar"><span class="pillar-icon">🤝</span><div class="pillar-text"><strong>Comunidad de Apoyo</strong>Hermandad que camina junta</div></div>
+          <div class="pillar"><span class="pillar-icon">📖</span><div class="pillar-text"><strong>Consejería Bíblica</strong>La Palabra como guía y sanación</div></div>
+          <div class="pillar"><span class="pillar-icon">🌱</span><div class="pillar-text"><strong>Desarrollo Integral</strong>Cuerpo, mente y espíritu</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EN VIVO ══ -->
+<section id="transmision">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Transmisión</span>
+      <h2 class="sec-title">Comparte Nuestra <em>Misión</em> — En Vivo</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="stream-frame reveal">
+      <div class="stream-placeholder">
+        <div class="stream-icon">✦</div>
+        <h3>Transmisión en Vivo</h3>
+        <p>Próxima transmisión: Hoy 7:00 PM — Culto de Alabanza y Adoración</p>
+        <div class="live-badge"><span class="live-dot"></span>EN VIVO</div>
+      </div>
+      <!--
+        Para activar tu stream real, reemplaza el bloque anterior con:
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/TU_VIDEO_ID?autoplay=1"
+          frameborder="0" allowfullscreen></iframe>
+      -->
+    </div>
+    <div class="stream-meta reveal" style="transition-delay:.2s">
+      <div class="meta-box"><div class="meta-label">Próxima Transmisión</div><div class="meta-value">Hoy 7:00 PM</div></div>
+      <div class="meta-box"><div class="meta-label">Tema del Culto</div><div class="meta-value">Alabanza & Adoración</div></div>
+      <div class="meta-box"><div class="meta-label">Plataformas</div><div class="meta-value">YouTube · Facebook</div></div>
+      <div class="meta-box"><div class="meta-label">Duración Aprox.</div><div class="meta-value">2 horas</div></div>
+    </div>
+    <div class="platform-row reveal" style="transition-delay:.3s">
+      <button class="btn-yt" onclick="platformAlert('YouTube')">▶ Ver en YouTube</button>
+      <button class="btn-fb" onclick="platformAlert('Facebook Live')">f Ver en Facebook</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALENDARIO ══ -->
+<section id="calendario">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Agenda</span>
+      <h2 class="sec-title">Calendario de <em>Actividades</em></h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="cal-card reveal">
+      <div class="cal-top">
+        <button class="cal-nav" onclick="chMonth(-1)">‹</button>
+        <div class="cal-month" id="calHead"></div>
+        <button class="cal-nav" onclick="chMonth(1)">›</button>
+      </div>
+      <div class="cal-body">
+        <div class="cal-wdays">
+          <div class="cal-wd">Dom</div><div class="cal-wd">Lun</div><div class="cal-wd">Mar</div>
+          <div class="cal-wd">Mié</div><div class="cal-wd">Jue</div><div class="cal-wd">Vie</div><div class="cal-wd">Sáb</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="ev-panel">
+        <h4 id="evPanelTitle">Actividades</h4>
+        <div class="ev-list" id="evList"></div>
+        <button class="add-ev-btn" onclick="openModal()">✦ Agregar nueva actividad</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACTIVIDADES DIARIAS ══ -->
+<section id="actividades">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Rutina Diaria</span>
+      <h2 class="sec-title">Un Día en el <em>Centro</em></h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIOS ══ -->
+<section id="testimonios">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Testimonios</span>
+      <h2 class="sec-title">Vidas Transformadas por <em>Cristo</em></h2>
+      <div class="sec-bar"></div>
+    </div>
+    <p class="test-intro reveal">Cada testimonio es una llama encendida en la oscuridad. Estas son historias reales de personas que encontraron esperanza, libertad y un nuevo comienzo en Cristo.</p>
+    <div class="test-grid" id="testGrid"></div>
+
+    <!-- Compartir testimonio -->
+    <div class="test-cta reveal">
+      <div class="divider" style="margin-bottom:1.5rem;"><div class="divider-line"></div><div class="divider-icon">✦</div><div class="divider-line"></div></div>
+      <h3>¿Quieres Compartir tu Testimonio?</h3>
+      <p>Tu historia puede ser la luz que alguien más necesita. Comparte cómo Dios transformó tu vida y da esperanza a quien aún está en la oscuridad.</p>
+      <div class="test-form">
+        <div class="tf-row">
+          <div class="tf"><label>Tu nombre (o apodo)</label><input type="text" placeholder="Ej: Carlos M." id="tName"></div>
+          <div class="tf"><label>Años en el centro</label><input type="text" placeholder="Ej: 2 años" id="tYears"></div>
+        </div>
+        <div class="tf"><label>Tipo de adicción (opcional)</label>
+          <select id="tType">
+            <option value="">Prefiero no especificar</option>
+            <option>Alcohol</option><option>Drogas</option><option>Ambos</option><option>Otra adicción</option>
+          </select>
+        </div>
+        <div class="tf"><label>Tu testimonio</label>
+          <textarea placeholder="Cuéntanos cómo Dios transformó tu vida. Tu historia puede cambiar la de otros..." id="tBody"></textarea>
+        </div>
+        <button class="btn-light" onclick="submitTestimony()" style="align-self:center;margin-top:.5rem;">Compartir mi Testimonio ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAT ══ -->
+<section id="chat">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Apoyo Inmediato</span>
+      <h2 class="sec-title">Chat en Vivo — <em>No estás solo</em></h2>
+      <div class="sec-bar"></div>
+      <p style="color:var(--muted);max-width:480px;margin:.8rem auto 0;font-size:.9rem;line-height:1.7;">Un consejero cristiano está disponible para escucharte con amor y confidencialidad.</p>
+    </div>
+    <div class="chat-wrap reveal">
+      <div class="chat-head">
+        <div class="chat-agent">
+          <div class="agent-av">✦</div>
+          <div>
+            <div class="agent-name">Consejería — Luz en la Oscuridad</div>
+            <div class="agent-status"><span class="dot-on"></span>En línea ahora</div>
+          </div>
+        </div>
+        <div style="font-size:.78rem;color:var(--muted);">🔒 Confidencial</div>
+      </div>
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="chat-welcome-box">
+          <span class="wc-cross">✦</span>
+          <em>"No temas, porque yo estoy contigo." — Isaías 41:10</em><br><br>
+          Bienvenido. Escríbenos, estamos aquí para ti.
+        </div>
+      </div>
+      <div class="chat-in">
+        <input class="ci" id="chatInput" placeholder="Escribe tu mensaje aquí..." onkeypress="chatKey(event)">
+        <button class="send-btn" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="sec-label">Contacto</span>
+      <h2 class="sec-title">¿Necesitas <em>Ayuda</em>? Llámanos</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="cont-grid">
+      <div class="cont-info reveal">
+        <h3>Estamos aquí para ti, 24 horas al día.</h3>
+        <div class="ci-item"><div class="ci-icon">📍</div><div class="ci-d"><h5>Dirección</h5><p>Tu dirección aquí<br>Santa Cruz, Bolivia</p></div></div>
+        <div class="ci-item"><div class="ci-icon">📞</div><div class="ci-d"><h5>Teléfono / WhatsApp</h5><p>+(591) 78105420<br>Línea de crisis disponible 24/7</p></div></div>
+        <div class="ci-item"><div class="ci-icon">✉️</div><div class="ci-d"><h5>Correo Electrónico</h5><p>contacto@luzoscuridad.org</p></div></div>
+        <div class="ci-item"><div class="ci-icon">🕐</div><div class="ci-d"><h5>Atención Presencial</h5><p>Lunes a Sabado: 9:00 – 16:00 Hrs</p></div></div>
+        <div class="verse-pull" style="margin-top:2rem;">
+          "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar." — Mateo 11:28
+        </div>
+      </div>
+      <div class="cont-form reveal" style="transition-delay:.2s">
+        <div class="cf-group"><label>Nombre Completo</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="cf-group"><label>Teléfono / WhatsApp</label><input type="tel" placeholder="+1 000 000 0000"></div>
+        <div class="cf-group"><label>Correo Electrónico</label><input type="email" placeholder="tu@correo.com"></div>
+        <div class="cf-group"><label>Mensaje</label><textarea placeholder="Cuéntanos cómo podemos ayudarte. Todo es confidencial."></textarea></div>
+        <button class="btn-light" style="width:100%" onclick="contactSent()">Enviar Mensaje ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#inicio" class="logo" style="margin-bottom:1rem;display:inline-flex;">
+          <div class="logo-glow" style="width:36px;height:36px;font-size:1rem;">✦</div>
+          <div class="logo-text" style="margin-left:.7rem;"><span>Luz en la Oscuridad</span><span>Centro Cristiano</span></div>
+        </a>
+        <p>Un centro de esperanza y restauración fundado en la fe de Jesucristo. Donde la oscuridad cede ante la Luz.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#transmision">En Vivo</a></li>
+          <li><a href="#calendario">Agenda</a></li>
+          <li><a href="#actividades">Actividades</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#chat">Chat en Vivo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#">Línea de Crisis</a></li>
+          <li><a href="#">Oración</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-verse">"Yo soy la luz del mundo." — Juan 8:12</div>
+      <div class="foot-copy">© 2026 Luz en la Oscuridad — Centro Cristiano de Rehabilitación</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ADD EVENT MODAL -->
+<div class="overlay" id="evModal">
+  <div class="modal">
+    <h3>✦ Nueva Actividad</h3>
+    <div class="mfg"><label>Nombre de la Actividad</label><input type="text" id="evName" placeholder="Ej: Culto de Alabanza"></div>
+    <div class="mfg"><label>Fecha</label><input type="date" id="evDate"></div>
+    <div class="mfg"><label>Hora</label><input type="time" id="evTime"></div>
+    <div class="mfg"><label>Tipo</label>
+      <select id="evType">
+        <option>Culto / Adoración</option><option>Consejería</option>
+        <option>Grupo de Apoyo</option><option>Deporte</option>
+        <option>Taller</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="mfg"><label>Descripción</label><textarea id="evDesc" placeholder="Describe la actividad..."></textarea></div>
+    <div class="modal-btns">
+      <button class="mbtn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="mbtn-save" onclick="saveEv()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────────────────
+const co=document.getElementById('co'),ci2=document.getElementById('ci2');
+let mx=0,my=0,ox=0,oy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;ci2.style.left=mx+'px';ci2.style.top=my+'px';});
+function animCursor(){ox+=(mx-ox)*.12;oy+=(my-oy)*.12;co.style.left=ox+'px';co.style.top=oy+'px';requestAnimationFrame(animCursor);}animCursor();
+
+// ── PARTICLES ───────────────────────────────────────────────────────
+(function(){
+  const cv=document.getElementById('particles'),ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<80;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.3,a:Math.random()});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=.005;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      const alpha=(.5+.5*Math.sin(p.a))*.6;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(245,166,35,${alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }draw();
+})();
+
+// ── NAV SCROLL ──────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+});
+
+// ── SCROLL REVEAL ───────────────────────────────────────────────────
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ── MARQUEE ─────────────────────────────────────────────────────────
+const stats=[
+  {n:'15+',t:'Años de Ministerio'},{n:'500+',t:'Vidas Restauradas'},
+  {n:'12',t:'Actividades Diarias'},{n:'7',t:'Días a la Semana'},
+  {n:'100%',t:'Fe y Compromiso'},{n:'24/7',t:'Línea de Crisis'},
+];
+const mk=document.getElementById('marquee');
+[...stats,...stats].forEach(s=>{
+  mk.innerHTML+=`<div class="stat-chip"><span class="stat-num">${s.n}</span><span class="stat-txt">${s.t}</span></div><div class="stat-chip"><span class="stat-sep">✦</span></div>`;
+});
+
+// ── CALENDAR ────────────────────────────────────────────────────────
+let curDate=new Date(),selDate=null;
+const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function fd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function fdo(n){const d=new Date();d.setDate(d.getDate()+n);return fd(d);}
+let events=[
+  {date:fd(new Date()),name:'Culto Matutino',time:'6:00 AM',desc:'Alabanza y oración del amanecer'},
+  {date:fd(new Date()),name:'Grupo de Apoyo',time:'10:00 AM',desc:'Compartir testimonios y fortaleza'},
+  {date:fd(new Date()),name:'Consejería',time:'2:00 PM',desc:'Sesiones individuales bíblicas'},
+  {date:fd(new Date()),name:'Culto Nocturno',time:'7:00 PM',desc:'Predicación y adoración — EN VIVO'},
+  {date:fdo(3),name:'Taller Vocacional',time:'9:00 AM',desc:'Capacitación para el trabajo'},
+  {date:fdo(5),name:'Día de Deporte',time:'8:00 AM',desc:'Fútbol y recreación'},
+  {date:fdo(7),name:'Culto Dominical',time:'10:00 AM',desc:'Gran culto familiar'},
+  {date:fdo(10),name:'Reunión Familiar',time:'3:00 PM',desc:'Visita y reconciliación familiar'},
+];
+function renderCal(){
+  const yr=curDate.getFullYear(),mo=curDate.getMonth();
+  document.getElementById('calHead').textContent=`${months[mo]} ${yr}`;
+  const first=new Date(yr,mo,1).getDay(),dim=new Date(yr,mo+1,0).getDate(),prev=new Date(yr,mo,0).getDate();
+  const today=fd(new Date()),g=document.getElementById('calGrid');
+  g.innerHTML='';
+  for(let i=first-1;i>=0;i--){const c=document.createElement('div');c.className='cd other';c.innerHTML=`<span class="cdn">${prev-i}</span>`;g.appendChild(c);}
+  for(let d=1;d<=dim;d++){
+    const ds=`${yr}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const c=document.createElement('div');c.className='cd';
+    if(ds===today)c.classList.add('today');
+    if(ds===selDate)c.classList.add('sel');
+    const evs=events.filter(e=>e.date===ds);
+    if(evs.length)c.classList.add('has-ev');
+    let h=`<span class="cdn">${d}</span>`;
+    evs.slice(0,2).forEach(e=>{h+=`<span class="cev">${e.time} ${e.name}</span>`;});
+    c.innerHTML=h;c.onclick=()=>{selDate=ds;renderCal();};g.appendChild(c);
+  }
+  const tot=first+dim,rem=tot%7===0?0:7-(tot%7);
+  for(let d=1;d<=rem;d++){const c=document.createElement('div');c.className='cd other';c.innerHTML=`<span class="cdn">${d}</span>`;g.appendChild(c);}
+  renderEv(selDate||today);
+}
+function renderEv(ds){
+  const evs=events.filter(e=>e.date===ds),l=document.getElementById('evList'),p=document.getElementById('evPanelTitle');
+  const pt=ds.split('-');
+  p.textContent=`Actividades del ${parseInt(pt[2])} de ${months[parseInt(pt[1])-1]}`;
+  if(!evs.length){l.innerHTML='<p style="color:var(--muted);font-size:.82rem;text-align:center;padding:1rem;opacity:.6">No hay actividades para este día.</p>';return;}
+  l.innerHTML=evs.map(e=>`<div class="ev-item"><div class="ev-time">${e.time}</div><div class="ev-info"><h5>${e.name}</h5><p>${e.desc}</p></div></div>`).join('');
+}
+function chMonth(d){curDate.setMonth(curDate.getMonth()+d);renderCal();}
+function openModal(){document.getElementById('evModal').classList.add('on');document.getElementById('evDate').value=selDate||fd(new Date());}
+function closeModal(){document.getElementById('evModal').classList.remove('on');}
+function saveEv(){
+  const n=document.getElementById('evName').value.trim(),dt=document.getElementById('evDate').value,t=document.getElementById('evTime').value,d=document.getElementById('evDesc').value.trim();
+  if(!n||!dt)return alert('Ingresa nombre y fecha.');
+  const[h,m]=t.split(':');const hr=parseInt(h);const ap=hr>=12?'PM':'AM';const fh=hr>12?hr-12:(hr===0?12:hr);
+  events.push({date:dt,name:n,time:`${fh}:${m||'00'} ${ap}`,desc:d||'Actividad del centro'});
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+  selDate=dt;renderCal();closeModal();
+  ['evName','evTime','evDesc'].forEach(id=>document.getElementById(id).value='');
+}
+document.getElementById('evModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ── TIMELINE ────────────────────────────────────────────────────────
+const schedule=[
+  {t:'5:30 AM',i:'🌅',n:'Despertar y Oración Personal',d:'Comunión íntima con Dios al inicio del día.'},
+  {t:'6:00 AM',i:'🙌',n:'Culto Matutino',d:'Alabanza, adoración y lectura bíblica.'},
+  {t:'7:00 AM',i:'🍽️',n:'Desayuno Comunitario',d:'La mesa como lugar de unidad y comunión.'},
+  {t:'8:00 AM',i:'💪',n:'Ejercicio Físico',d:'El cuerpo es templo del Espíritu Santo.'},
+  {t:'9:00 AM',i:'📖',n:'Estudio Bíblico',d:'Discipulado profundo en la Palabra de Dios.'},
+  {t:'10:30 AM',i:'🤝',n:'Grupo de Apoyo',d:'Testimonios, victorias y oración grupal.'},
+  {t:'12:00 PM',i:'☀️',n:'Almuerzo y Descanso',d:'Alimentación y tiempo de recuperación.'},
+  {t:'2:00 PM',i:'🛠️',n:'Talleres Vocacionales',d:'Capacitación en oficios y habilidades.'},
+  {t:'4:00 PM',i:'🎨',n:'Terapias Creativas',d:'Arte, música y manualidades sanadoras.'},
+  {t:'6:00 PM',i:'🍲',n:'Cena Familiar',d:'Gratitud y testimonio compartido.'},
+  {t:'7:00 PM',i:'🔥',n:'Culto Nocturno — EN VIVO',d:'Predicación poderosa y adoración transmitida.'},
+  {t:'9:00 PM',i:'🌙',n:'Oración de Cierre',d:'Paz y gratitud para terminar el día en Dios.'},
+];
+const tl=document.getElementById('timeline');
+schedule.forEach((s,i)=>{
+  const card=`<div class="tl-card reveal" style="transition-delay:${.05*i}s"><div class="tl-time">${s.t}</div><div class="tl-name">${s.i} ${s.n}</div><div class="tl-desc">${s.d}</div></div>`;
+  const dot=`<div class="tl-dot">${s.i}</div>`;
+  const sp=`<div class="tl-spacer"></div>`;
+  const item=document.createElement('div');
+  item.className='tl-item';
+  item.innerHTML=i%2===0?card+dot+sp:sp+dot+card;
+  tl.appendChild(item);
+  item.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+});
+
+// ── TESTIMONIOS ─────────────────────────────────────────────────────
+const testimonies=[
+  {name:'Carlos M.',years:'3 años libre',tag:'Alcohol',init:'C',
+   body:'Llegué al centro completamente destruido. El alcohol me había quitado todo: mi familia, mi trabajo, mis sueños. Aquí encontré algo que no esperaba: amor genuino. Hoy soy un hombre nuevo en Cristo.'},
+  {name:'Ana R.',years:'2 años libre',tag:'Drogas',init:'A',
+   body:'Durante 8 años fui prisionera de las drogas. Intenté salir sola muchas veces y fallé. Cuando llegué aquí, Dios me mostró que no tenía que luchar sola. Su gracia me restauró completamente.'},
+  {name:'Miguel S.',years:'1 año libre',tag:'Alcohol y Drogas',init:'M',
+   body:'Mi historia comenzó a los 15 años. A los 30, ya no veía salida. Un amigo me trajo aquí y no fue fácil, pero la comunidad me sostuvo. Hoy tengo a mi familia de vuelta y un propósito en Dios.'},
+  {name:'Sofía L.',years:'4 años libre',tag:'Alcohol',init:'S',
+   body:'Pensé que Dios no podía amarme por lo que era. Este centro me enseñó que Su amor no tiene condiciones. Fui la persona más improbable de ser restaurada, y aquí estoy, siendo testimonio.'},
+  {name:'Roberto C.',years:'6 meses libre',tag:'Drogas',init:'R',
+   body:'Soy nuevo aquí pero ya vi el milagro en mi vida. El apoyo del grupo, los cultos, la Palabra... todo cambió mi perspectiva. Por primera vez en años, tengo esperanza y quiero vivir.'},
+  {name:'Daniela H.',years:'2 años libre',tag:'Alcohol',init:'D',
+   body:'Vine sin creer en nada. Salí creyendo en todo lo que Dios puede hacer. El proceso no fue fácil, hubo lágrimas, pero también hubo un amor que no había sentido nunca. Hoy soy libre.'},
+];
+const tg=document.getElementById('testGrid');
+testimonies.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='test-card reveal';d.style.transitionDelay=`.${i%3*15}s`;
+  d.innerHTML=`
+    <div class="test-stars">★ ★ ★ ★ ★</div>
+    <p class="test-body">"${t.body}"</p>
+    <div class="test-footer">
+      <div class="test-avatar">${t.init}</div>
+      <div><div class="test-name">${t.name}</div><div class="test-meta">${t.years}</div></div>
+      <span class="test-tag">${t.tag}</span>
+    </div>`;
+  tg.appendChild(d);io.observe(d);
+});
+function submitTestimony(){
+  const n=document.getElementById('tName').value.trim(),b=document.getElementById('tBody').value.trim();
+  if(!n||!b){alert('Por favor escribe tu nombre y testimonio.');return;}
+  const type=document.getElementById('tType').value||'Testimonio';
+  const yrs=document.getElementById('tYears').value||'Recientemente';
+  const d=document.createElement('div');
+  d.className='test-card reveal visible';
+  d.innerHTML=`<div class="test-stars">★ ★ ★ ★ ★</div><p class="test-body">"${b}"</p><div class="test-footer"><div class="test-avatar">${n[0].toUpperCase()}</div><div><div class="test-name">${n}</div><div class="test-meta">${yrs}</div></div><span class="test-tag">${type}</span></div>`;
+  tg.insertBefore(d,tg.firstChild);
+  ['tName','tYears','tBody'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('tType').selectedIndex=0;
+  alert('¡Gloria a Dios! Tu testimonio ha sido compartido. Tu historia puede cambiar la vida de alguien más. ✦');
+  document.getElementById('testimonios').querySelector('.test-grid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── CHAT ────────────────────────────────────────────────────────────
+const responses=[
+  'Dios te bendiga. Estamos aquí para escucharte con amor. ¿Cómo podemos ayudarte hoy?',
+  '"No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios." — Isaías 41:10. Cuéntame más.',
+  'Gracias por confiar en nosotros. Recuerda: en Cristo hay esperanza y restauración. Un consejero te contactará pronto.',
+  'No estás solo en esto. Hemos acompañado a cientos de personas hacia la libertad. ¿Me platicas un poco más?',
+  'Te escuchamos y oramos por ti. Dios tiene un plan de bien para tu vida. Juntos caminamos hacia la luz.',
+  '"Venid a mí los que estáis cansados, y yo os daré descanso." — Mateo 11:28. Estamos aquí.',
+];
+let ri=0,busy=false;
+function gt(){return new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});}
+function appendMsg(txt,me){
+  const m=document.getElementById('chatMsgs'),d=document.createElement('div');
+  d.className=`msg${me?' me':''}`;
+  d.innerHTML=`<div class="msg-av">${me?'Yo':'✦'}</div><div><div class="bubble">${txt}</div><div class="msg-time">${gt()}</div></div>`;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+function showTyping(){
+  const m=document.getElementById('chatMsgs'),d=document.createElement('div');
+  d.className='msg';d.id='typDot';
+  d.innerHTML=`<div class="msg-av">✦</div><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div>`;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+function sendMsg(){
+  const i=document.getElementById('chatInput'),t=i.value.trim();
+  if(!t||busy)return;appendMsg(t,true);i.value='';busy=true;
+  setTimeout(()=>{showTyping();setTimeout(()=>{document.getElementById('typDot')?.remove();appendMsg(responses[ri%responses.length],false);ri++;busy=false;},1800+Math.random()*1200);},400);
+}
+function chatKey(e){if(e.key==='Enter')sendMsg();}
+
+// ── HELPERS ─────────────────────────────────────────────────────────
+function jump(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+function platformAlert(p){alert(`Para activar la transmisión en ${p}, reemplaza la URL en el código con el enlace real de tu canal. ✦`);}
+function contactSent(){alert('¡Gracias por tu mensaje! Nuestro equipo se comunicará contigo pronto. Que Dios te bendiga. ✦');}
+
+// INIT
+renderCal();
+</script>
+</body>
+</html>
