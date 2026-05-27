@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Captura de Datos del Dispositivo Móvil</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>📱 Captura de Datos Móvil</h1>
+            <p class="subtitle">Herramienta de recolección de información del dispositivo</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="controls">
+            <button id="btn-capture" class="btn btn-primary">
+                <span class="btn-icon">🔍</span>
+                Capturar Todos los Datos
+            </button>
+            <button id="btn-export-json" class="btn btn-secondary" disabled>
+                <span class="btn-icon">📄</span>
+                Exportar JSON
+            </button>
+            <button id="btn-export-csv" class="btn btn-secondary" disabled>
+                <span class="btn-icon">📊</span>
+                Exportar CSV
+            </button>
+        </div>
+
+        <div id="status-bar" class="status-bar hidden">
+            <div class="status-text">Capturando datos...</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+
+        <div id="results" class="results hidden">
+
+            <!-- Información General del Dispositivo -->
+            <section class="data-section" id="section-device">
+                <div class="section-header" data-toggle="device">
+                    <h2>🖥️ Información del Dispositivo</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-device">
+                    <table class="data-table">
+                        <tbody id="table-device"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pantalla y Display -->
+            <section class="data-section" id="section-screen">
+                <div class="section-header" data-toggle="screen">
+                    <h2>📐 Pantalla y Display</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-screen">
+                    <table class="data-table">
+                        <tbody id="table-screen"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Batería -->
+            <section class="data-section" id="section-battery">
+                <div class="section-header" data-toggle="battery">
+                    <h2>🔋 Estado de Batería</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-battery">
+                    <table class="data-table">
+                        <tbody id="table-battery"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Red y Conexión -->
+            <section class="data-section" id="section-network">
+                <div class="section-header" data-toggle="network">
+                    <h2>🌐 Red y Conexión</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-network">
+                    <table class="data-table">
+                        <tbody id="table-network"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Geolocalización -->
+            <section class="data-section" id="section-geo">
+                <div class="section-header" data-toggle="geo">
+                    <h2>📍 Geolocalización</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-geo">
+                    <table class="data-table">
+                        <tbody id="table-geo"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sensores -->
+            <section class="data-section" id="section-sensors">
+                <div class="section-header" data-toggle="sensors">
+                    <h2>🧭 Sensores del Dispositivo</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-sensors">
+                    <table class="data-table">
+                        <tbody id="table-sensors"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Hardware y Multimedia -->
+            <section class="data-section" id="section-media">
+                <div class="section-header" data-toggle="media">
+                    <h2>🎤 Hardware y Multimedia</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-media">
+                    <table class="data-table">
+                        <tbody id="table-media"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Almacenamiento -->
+            <section class="data-section" id="section-storage">
+                <div class="section-header" data-toggle="storage">
+                    <h2>💾 Almacenamiento</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-storage">
+                    <table class="data-table">
+                        <tbody id="table-storage"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Rendimiento -->
+            <section class="data-section" id="section-performance">
+                <div class="section-header" data-toggle="performance">
+                    <h2>⚡ Rendimiento</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-performance">
+                    <table class="data-table">
+                        <tbody id="table-performance"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navegador -->
+            <section class="data-section" id="section-browser">
+                <div class="section-header" data-toggle="browser">
+                    <h2>🌍 Navegador</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-browser">
+                    <table class="data-table">
+                        <tbody id="table-browser"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Historial de capturas -->
+            <section class="data-section" id="section-history">
+                <div class="section-header" data-toggle="history">
+                    <h2>📋 Historial de Capturas</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content" id="content-history">
+                    <div id="capture-history" class="capture-history">
+                        <p class="no-data">No hay capturas previas</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Herramienta de Captura de Datos Móvil — Proyecto de Tesis</p>
+        <p class="footer-note">Los datos se procesan localmente en el navegador. No se envían a ningún servidor externo.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
