@@ -135,7 +135,7 @@
         data['Java Habilitado'] = formatSupported(navigator.javaEnabled ? navigator.javaEnabled() : false);
 
         capturedData.device = data;
-        renderTable('table-device', data);
+        renderTable('table-device', data, true);
     }
 
     function captureScreenInfo() {
@@ -163,7 +163,7 @@
         });
 
         capturedData.screen = data;
-        renderTable('table-screen', data);
+        renderTable('table-screen', data, true);
     }
 
     async function captureBatteryInfo() {
@@ -215,7 +215,7 @@
         }
 
         capturedData.network = data;
-        renderTable('table-network', data);
+        renderTable('table-network', data, true);
     }
 
     async function captureGeolocation() {
